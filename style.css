@@ -263,7 +263,7 @@ img {
     color: #173d2b;
 }
 
-@media (min-width: 1251px) {
+@media (min-width: 1401px) {
     .header nav .nav-item.has-dropdown:hover > .dropdown {
         opacity: 1;
         visibility: visible;
@@ -940,25 +940,151 @@ img {
    ABOUT
    ========================================================= */
 
-.about-card {
-    min-height: 350px;
+/* =========================================================
+   ABOUT — ΓΙΑ ΕΜΑΣ
+   ΠΡΑΣΙΝΟ + ΙΒΟΥΑΡ + ΧΡΥΣΕΣ ΛΕΠΤΟΜΕΡΕΙΕΣ
+   ========================================================= */
+
+#about.split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr);
+    align-items: stretch;
+    gap: clamp(25px, 4vw, 55px);
+    padding: clamp(35px, 5vw, 65px);
+    background: #173d2b;
+    border: 1px solid #b59a63;
+    border-radius: 5px 55px 5px 55px;
+    box-shadow: 0 16px 40px rgba(23, 61, 43, .12);
+}
+
+/* ΑΡΙΣΤΕΡΟ ΠΛΑΙΣΙΟ — ΠΡΑΣΙΝΟ */
+
+#about.split > div:first-child {
+    max-width: 570px;
+    align-self: center;
+}
+
+#about .kicker {
+    margin: 0 0 16px;
+    color: #d4c18e;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+#about h2 {
+    margin: 0 0 24px;
+    color: #fff;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+#about > div:first-child > p:not(.kicker):not(.signature) {
+    max-width: 520px;
+    margin: 0;
+    color: #f3eee5;
+    font-size: 16px;
+    line-height: 1.95;
+}
+
+/* ΥΠΟΓΡΑΦΗ */
+
+#about .signature {
+    margin: 25px 0 0;
+    padding-left: 18px;
+    color: #f0dfb1;
+    border-left: 2px solid #d4c18e;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+/* ΔΕΞΙΑ ΚΑΡΤΑ — ΙΒΟΥΑΡ */
+
+#about .about-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: #173d2b;
-    color: #d4c18e;
-    font-family: "Playfair Display", Georgia, serif;
-    font-size: 75px;
+    min-height: 350px;
+    padding: 40px 30px;
+    overflow: hidden;
+
+    background: #f3eee5;
+    color: #173d2b;
+    border: 1px solid #b59a63;
+    border-radius: 5px 55px 5px 55px;
     text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .12);
 }
 
-.about-card span {
-    margin-top: 20px;
-    color: #fff;
-    font-family: "DM Sans", Arial, sans-serif;
-    font-size: 14px;
+/* ΔΙΑΚΟΣΜΗΤΙΚΟΙ ΧΡΥΣΟΙ ΚΥΚΛΟΙ */
+
+#about .about-card::before,
+#about .about-card::after {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border: 1px solid rgba(181, 154, 99, .55);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+
+#about .about-card::before {
+    top: -55px;
+    left: -55px;
+}
+
+#about .about-card::after {
+    right: -55px;
+    bottom: -55px;
+}
+
+/* ΛΟΥΛΟΥΔΙ */
+
+#about .about-card > span:first-child {
+    display: block;
+    margin: 0 0 20px;
+    color: #a88749;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 75px;
+    line-height: 1;
+}
+
+/* ΜΗΝΥΜΑ ΤΗΣ ΚΑΡΤΑΣ */
+
+#about .about-card > span:last-child {
+    margin: 0;
+    color: #173d2b;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(20px, 2.2vw, 25px);
     line-height: 1.8;
+}
+
+/* ΚΙΝΗΤΑ */
+
+@media (max-width: 768px) {
+    #about.split {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 35px 22px;
+        border-radius: 5px 35px 5px 35px;
+    }
+
+    #about.split > div:first-child {
+        max-width: 100%;
+    }
+
+    #about .about-card {
+        min-height: 280px;
+        padding: 35px 22px;
+        border-radius: 5px 35px 5px 35px;
+    }
 }
 
 /* =========================================================
@@ -1154,7 +1280,7 @@ footer p {
    MOBILE & TABLET NAVIGATION
    ========================================================= */
 
-@media (max-width: 1250px) {
+@media (max-width: 1400px) {
     .header {
         position: sticky;
         top: 0;
@@ -1678,6 +1804,10 @@ footer p {
 
 /* ΕΠΙΚΕΦΑΛΙΔΑ */
 
+/* =====================================================
+   LOCATION HEADING — ΑΝΘΟΠΩΛΕΙΑ ΚΑΠΠΑ
+   ===================================================== */
+
 .location-heading {
     max-width: 800px;
     margin: 0 auto 34px;
@@ -1685,7 +1815,8 @@ footer p {
     font-weight: 400;
 }
 
-.location-kicker {
+/* Μικρός επάνω τίτλος */
+.location-heading .location-kicker {
     margin: 0 0 12px;
     color: #a98243;
     font-size: 12px;
@@ -1693,31 +1824,83 @@ footer p {
     letter-spacing: 3px;
 }
 
-.location-heading h2 {
+/* Κύριος τίτλος */
+.location-heading .location-title {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
+    gap: 18px;
     margin: 0 0 15px;
     color: #194832;
     font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(28px, 4vw, 43px);
     font-weight: 400;
     line-height: 1.3;
+    text-align: center;
 }
 
-.location-flourish {
-    color: #194832;
-    font-size: .75em;
+/* Χρυσές γραμμές και εικονίδιο τοποθεσίας */
+.location-heading .location-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 24px;
 }
 
+/* Οριζόντιες γραμμές */
+.location-heading .divider-line {
+    display: block;
+    width: 44px;
+    height: 1.5px;
+    background-color: #b18a49;
+}
+
+/* Λεπτό περίγραμμα καρφίτσας τοποθεσίας */
+.location-heading .location-pin {
+    display: block;
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: #b18a49;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+/* Περιγραφικό κείμενο */
 .location-heading > p:last-child {
     margin: 0;
     color: #657468;
     font-size: 17px;
     font-weight: 400;
     line-height: 1.7;
+}
+
+/* Κινητά και μικρές οθόνες */
+@media (max-width: 600px) {
+    .location-heading .location-title {
+        gap: 14px;
+        font-size: clamp(1.4rem, 5.5vw, 1.8rem);
+    }
+
+    .location-heading .location-divider {
+        gap: 10px;
+    }
+
+    .location-heading .divider-line {
+        width: 32px;
+    }
+
+    .location-heading .location-pin {
+        width: 22px;
+        height: 22px;
+    }
+
+    .location-heading > p:last-child {
+        font-size: 15px;
+    }
 }
 
 /* ΧΑΡΤΗΣ */
@@ -1828,7 +2011,7 @@ footer p {
 }
 
 .location-button:hover {
-    color: #fff;
+    color: #194832;
     background: #32664b;
     transform: translateY(-1px);
 }
@@ -2023,8 +2206,8 @@ footer p {
 }
 
 .location-icon-gold{
-    color:#a98243;
-    background:#f6f0e4;
+    color:#647b57;
+    background:#edf1e8;
 }
 
 .location-store-heading h3{
@@ -2098,4 +2281,463 @@ footer p {
     height: 428px;
     min-height: 320px;
     z-index: 1;
+}
+
+
+/* =========================================================
+   FIX — HEADER / MENU OVERLAP + COMPACT FONT
+   ========================================================= */
+
+@media (min-width: 1401px) {
+
+    .header {
+        gap: 12px;
+    }
+
+    .header .logo {
+        flex: 0 0 auto;
+        min-width: 190px;
+    }
+
+    .header nav {
+        flex: 1 1 0;
+        min-width: 0;
+        justify-content: center;
+        gap: clamp(6px, .8vw, 14px);
+        padding: 0;
+    }
+
+    .header nav > a,
+    .header nav .nav-parent > a {
+        flex-shrink: 0;
+        font-family: "DM Sans", Arial, sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0;
+        white-space: nowrap;
+    }
+
+    .header nav .dropdown a {
+        font-family: "DM Sans", Arial, sans-serif;
+        letter-spacing: 0;
+    }
+
+    .header .cta-buttons {
+        flex: 0 0 auto;
+        min-width: max-content;
+    }
+
+    .header .cta-buttons a {
+        font-family: "DM Sans", Arial, sans-serif;
+        white-space: nowrap;
+    }
+}
+
+/* =========================================================
+   ΧΡΥΣΗ ΔΙΑΚΟΣΜΗΤΙΚΗ ΓΡΑΜΜΗ ΚΑΤΩ ΑΠΟ ΤΟΥΣ ΤΙΤΛΟΥΣ
+   ========================================================= */
+
+.title h2 {
+    position: relative;
+    display: table;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding-bottom: 18px;
+}
+
+.title h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 90px;
+    height: 1px;
+    background: #b59a63;
+    transform: translateX(-50%);
+}
+
+/* Ελαφρώς μικρότερη γραμμή σε κινητά */
+@media (max-width: 600px) {
+    .title h2 {
+        padding-bottom: 15px;
+    }
+
+    .title h2::after {
+        width: 65px;
+    }
+}
+
+/* =====================================================
+   FIX — ΜΕΓΕΘΟΣ ΓΡΑΜΜΑΤΟΣΕΙΡΑΣ ΚΥΡΙΟΥ ΜΕΝΟΥ
+   ===================================================== */
+
+@media (min-width: 1401px) {
+    .header nav > a,
+    .header nav .nav-parent > a {
+        font-size: 11px !important;
+        letter-spacing: 0.02em !important;
+        font-weight: 700 !important;
+    }
+}
+
+/* =====================================================
+   KAPPA PREMIUM HERO SLIDER
+   ===================================================== */
+
+.hero-slider {
+    position: relative;
+    width: 100%;
+    height: min(760px, 76vw);
+    min-height: 570px;
+    max-height: 760px;
+    display: block;
+    overflow: hidden;
+    background: #173d2b;
+}
+
+.hero-slides {
+    position: absolute;
+    inset: 0;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.hero-slide.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+.hero-slide > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.04);
+    transition: transform 7s ease;
+}
+
+.hero-slide.active > img {
+    transform: scale(1);
+}
+
+.hero-slide .hero-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        90deg,
+        rgba(10, 28, 19, .90) 0%,
+        rgba(15, 37, 25, .72) 42%,
+        rgba(10, 25, 17, .30) 72%,
+        rgba(10, 25, 17, .10) 100%
+    );
+}
+
+.hero-slide .hero-copy {
+    position: relative;
+    z-index: 2;
+    width: min(720px, 60%);
+    margin-left: 7%;
+    padding: 45px 20px;
+    color: #fff;
+    text-align: left;
+}
+
+.hero-slide .hero-copy > p {
+    margin-bottom: 12px;
+    color: #e3d1a5;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .42em;
+}
+
+.hero-slide .hero-copy h1 {
+    color: #fff;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(58px, 7vw, 94px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: .015em;
+    text-shadow: 0 4px 20px #0005;
+}
+
+.hero-slide .rule {
+    margin: 22px 0;
+    justify-content: flex-start;
+}
+
+.hero-slide .tag {
+    margin-bottom: 17px;
+    color: #fff;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(23px, 2.6vw, 34px);
+    line-height: 1.4;
+}
+
+.hero-slide .tag em {
+    color: #f0dfb1;
+}
+
+.hero-slide .desc {
+    max-width: 520px;
+    margin-bottom: 25px;
+    color: #ffffffe8;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-actions a {
+    min-height: 48px;
+    padding: 14px 21px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #b59a63;
+    border: 1px solid #b59a63;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-align: center;
+    transition: .3s ease;
+}
+
+.hero-actions a:hover {
+    background: #d0b77e;
+    border-color: #d0b77e;
+    transform: translateY(-2px);
+}
+
+.hero-actions a.hero-outline {
+    background: #ffffff12;
+    border-color: #ffffffa6;
+}
+
+.hero-actions a.hero-outline:hover {
+    background: #ffffff30;
+}
+
+/* ΒΕΛΑΚΙΑ */
+
+.hero-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: #173d2b88;
+    border: 1px solid #ffffff80;
+    border-radius: 50%;
+    font-size: 17px;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: .3s ease;
+}
+
+.hero-arrow:hover {
+    background: #b59a63;
+    border-color: #b59a63;
+}
+
+.hero-prev {
+    left: 22px;
+}
+
+.hero-next {
+    right: 22px;
+}
+
+/* ΚΟΥΚΚΙΔΕΣ */
+
+.hero-dots {
+    position: absolute;
+    z-index: 6;
+    right: 0;
+    bottom: 28px;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.hero-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    background: #ffffff80;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.hero-dot.active {
+    width: 30px;
+    background: #d4bd85;
+    border-color: #d4bd85;
+    border-radius: 10px;
+}
+
+/* TABLET */
+
+@media (max-width: 800px) {
+
+    .hero-slider {
+        height: 680px;
+        min-height: 600px;
+        max-height: 720px;
+    }
+
+    .hero-slide .hero-shade {
+        background: linear-gradient(
+            90deg,
+            rgba(10, 28, 19, .83),
+            rgba(10, 28, 19, .62)
+        );
+    }
+
+    .hero-slide .hero-copy {
+        width: 86%;
+        margin: 0 auto;
+        padding: 40px 10px;
+        text-align: center;
+    }
+
+    .hero-slide .hero-copy h1 {
+        font-size: clamp(52px, 10vw, 76px);
+    }
+
+    .hero-slide .rule {
+        justify-content: center;
+    }
+
+    .hero-slide .desc {
+        margin-right: auto;
+        margin-left: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-arrow {
+        width: 38px;
+        height: 38px;
+        font-size: 14px;
+    }
+
+    .hero-prev {
+        left: 10px;
+    }
+
+    .hero-next {
+        right: 10px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    .hero-slider {
+        height: 650px;
+        min-height: 600px;
+    }
+
+    .hero-slide > img {
+        object-position: center;
+    }
+
+    .hero-slide .hero-copy {
+        width: 88%;
+        padding: 30px 5px;
+    }
+
+    .hero-slide .hero-copy > p {
+        font-size: 10px;
+        letter-spacing: .3em;
+    }
+
+    .hero-slide .hero-copy h1 {
+        font-size: 53px;
+    }
+
+    .hero-slide .tag {
+        font-size: 24px;
+    }
+
+    .hero-slide .desc {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .hero-actions a {
+        width: min(290px, 100%);
+        min-height: 44px;
+        padding: 12px 10px;
+        font-size: 9px;
+    }
+
+    .hero-arrow {
+        top: auto;
+        bottom: 17px;
+        width: 34px;
+        height: 34px;
+        transform: none;
+    }
+
+    .hero-prev {
+        left: 15px;
+    }
+
+    .hero-next {
+        right: 15px;
+    }
+
+    .hero-dots {
+        bottom: 29px;
+    }
+}
+
+/* ΠΡΟΣΒΑΣΙΜΟΤΗΤΑ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-slide,
+    .hero-slide > img,
+    .hero-arrow,
+    .hero-dot {
+        transition: none !important;
+    }
+
 }
