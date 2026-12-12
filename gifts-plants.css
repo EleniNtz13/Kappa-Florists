@@ -3564,131 +3564,99 @@ main {
     padding-right: var(--page-gutter);
     box-sizing: border-box;
 }
-/* =========================================
-   GIFTS – PLANTS – GIFT BASKETS – MEMORY
-   HEADING ALIGNMENT
-   ========================================= */
 
-#gift-categories .season-heading,
-#gift-categories .season-heading {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 20px;
-}
+/* =====================================================
+   GIFTS & PLANTS — CATEGORY HEADING ALIGNMENT
+   DESKTOP: LEFT EDGE ALIGNMENT
+   TABLET & MOBILE: NUMBER + TEXT HORIZONTAL
+   ===================================================== */
 
-#gift-categories .season-number {
-    flex-shrink: 0;
-}
+/* Κοινή διάταξη επικεφαλίδας */
 
-#gift-categories .season-heading > div:last-child {
-    flex: 1;
-    min-width: 0;
-}
+#gift-categories .season-block .season-heading {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 20px !important;
 
-
-/* =========================================
-   MOBILE HEADING ALIGNMENT
-   ========================================= */
-
-@media (max-width: 768px) {
-
-    #gift-categories .season-heading {
-        display: flex;
-        flex-direction: row;
-        align-items: flex-start;
-        gap: 15px;
-    }
-
-    #gift-categories .season-number {
-        flex-shrink: 0;
-    }
-
-    #gift-categories .season-heading > div:last-child {
-        flex: 1;
-        min-width: 0;
-    }
-
-}
-/* ==========================================
-   ΟΡΙΣΤΙΚΗ ΔΙΟΡΘΩΣΗ ΔΙΑΤΑΞΗΣ ΑΡΙΘΜΗΣΗΣ
-   ========================================== */
-
-/* Κάθε επικεφαλίδα σε μία οριζόντια γραμμή */
-#gift-categories .season-heading {
-    display: grid !important;
-    grid-template-columns: 58px minmax(0, 1fr) !important;
-    align-items: start !important;
-    justify-content: start !important;
-
+    /* Ίδιο πλάτος και αριστερό όριο με την ενότητα */
     width: 100% !important;
-    max-width: 100% !important;
+    max-width: 1500px !important;
+    margin: 0 auto 30px !important;
 
-    margin: 0 0 30px 0 !important;
-    padding: 0 !important;
-    gap: 12px !important;
+    padding-left: var(--page-gutter, 20px) !important;
+    padding-right: var(--page-gutter, 20px) !important;
 
     box-sizing: border-box !important;
 }
 
-/* Ο αριθμός ξεκινά από το αριστερό όριο */
-#gift-categories .season-heading .season-number {
-    grid-column: 1 !important;
-    grid-row: 1 !important;
+/* Αριθμός */
 
+#gift-categories .season-block .season-number {
     display: flex !important;
+    flex: 0 0 58px !important;
     align-items: center !important;
     justify-content: center !important;
 
     width: 58px !important;
-    min-width: 58px !important;
+    height: 58px !important;
+
     margin: 0 !important;
-    flex: none !important;
 }
 
-/* Όλο το κείμενο τοποθετείται δίπλα στον αριθμό */
-#gift-categories .season-heading > div:last-child {
-    grid-column: 2 !important;
-    grid-row: 1 !important;
+/* Κείμενο δίπλα στον αριθμό */
 
-    display: block !important;
-    width: 100% !important;
+#gift-categories .season-block .season-heading > div:last-child {
+    flex: 1 1 auto !important;
     min-width: 0 !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
 }
 
 /* TABLET */
-@media (max-width: 800px) {
-    #gift-categories .season-heading {
-        display: grid !important;
-        grid-template-columns: 48px minmax(0, 1fr) !important;
-        gap: 10px !important;
+
+@media (max-width: 768px) {
+    #gift-categories .season-block .season-heading {
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        gap: 14px !important;
+
+        width: 100% !important;
+        padding-left: 18px !important;
+        padding-right: 18px !important;
     }
 
-    #gift-categories .season-heading .season-number {
+    #gift-categories .season-block .season-number {
+        flex: 0 0 48px !important;
         width: 48px !important;
-        min-width: 48px !important;
+        height: 48px !important;
+        font-size: 15px !important;
+    }
+
+    #gift-categories .season-block .season-heading > div:last-child {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
     }
 }
 
-/* ΚΙΝΗΤΑ */
+/* MOBILE */
+
 @media (max-width: 480px) {
-    #gift-categories .season-heading {
-        display: grid !important;
-        grid-template-columns: 42px minmax(0, 1fr) !important;
-        align-items: start !important;
-        gap: 8px !important;
+    #gift-categories .season-block .season-heading {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
     }
 
-    #gift-categories .season-heading .season-number {
-        width: 42px !important;
-        min-width: 42px !important;
+    #gift-categories .season-block .season-number {
+        flex: 0 0 44px !important;
+        width: 44px !important;
+        height: 44px !important;
+        margin: 0 !important;
     }
 
-    #gift-categories .season-heading > div:last-child {
-        grid-column: 2 !important;
-        grid-row: 1 !important;
+    #gift-categories .season-block .season-heading > div:last-child {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
     }
 }
