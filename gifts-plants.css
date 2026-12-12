@@ -3564,83 +3564,57 @@ main {
     padding-right: var(--page-gutter);
     box-sizing: border-box;
 }
+
 /* =========================================
    GIFTS – PLANTS – GIFT BASKETS – MEMORY
    HEADING ALIGNMENT
    ========================================= */
 
-#gift-categories .season-heading,
+/* DESKTOP - ΔΙΑΤΗΡΗΣΗ ΑΡΧΙΚΗΣ ΔΙΑΤΑΞΗΣ */
+
 #gift-categories .season-heading {
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 20px;
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+    align-items: center;
+    gap: 22px;
 }
 
 #gift-categories .season-number {
     flex-shrink: 0;
 }
 
-#gift-categories .season-heading > div:last-child {
-    flex: 1;
-    min-width: 0;
-}
+/* TABLET & MOBILE - ΤΙΤΛΟΣ ΔΙΠΛΑ ΣΤΟΝ ΑΡΙΘΜΟ */
 
-
-/* =========================================
-   MOBILE HEADING ALIGNMENT
-   ========================================= */
-
-@media (max-width: 768px) {
+@media (max-width: 800px) {
 
     #gift-categories .season-heading {
-        display: flex;
-        flex-direction: row;
-        align-items: flex-start;
+        display: grid;
+        grid-template-columns: 58px minmax(0, 1fr);
+        align-items: start;
         gap: 15px;
     }
 
     #gift-categories .season-number {
-        flex-shrink: 0;
-    }
-
-    #gift-categories .season-heading > div:last-child {
-        flex: 1;
-        min-width: 0;
-    }
-
-}
-
-/* =================================================
-   SEASON HEADING - MOBILE & TABLET ONLY
-   ================================================= */
-
-@media screen and (max-width: 1024px) {
-
-    .season-heading {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        align-items: start;
-        column-gap: 16px;
-        width: 100%;
-    }
-
-    .season-number {
         grid-column: 1;
         grid-row: 1;
         margin: 0;
     }
 
-    .season-heading > div:last-child {
+    #gift-categories .season-heading > div:last-child {
         grid-column: 2;
         grid-row: 1;
         min-width: 0;
-        margin: 0;
-    }
-
-    .season-heading > div:last-child p {
-        margin-top: 0;
     }
 
 }
 
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    #gift-categories .season-heading {
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+}
