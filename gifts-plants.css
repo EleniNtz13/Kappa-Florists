@@ -2465,8 +2465,8 @@ main {
         min-height: 40px !important;
         max-width: 40px !important;
         max-height: 40px !important;
-
         font-size: 27px !important;
+        font-weight: 300 !important;
     }
 
     #photoLightbox .lightbox-prev {
