@@ -3610,3 +3610,99 @@ main {
     }
 
 }
+
+/* =====================================================
+   FINAL FIX — GIFT CATEGORIES HEADING ALIGNMENT
+   DESKTOP / TABLET / MOBILE
+   ===================================================== */
+
+/* ΚΟΙΝΗ ΔΙΑΤΑΞΗ */
+
+#gift-categories .season-heading {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+
+    width: 100% !important;
+    max-width: none !important;
+
+    margin: 0 0 30px 0 !important;
+    padding: 0 !important;
+
+    gap: 20px !important;
+    box-sizing: border-box !important;
+}
+
+/* ΑΡΙΘΜΗΣΗ — ΣΤΑΘΕΡΑ ΑΡΙΣΤΕΡΑ */
+
+#gift-categories .season-heading .season-number {
+    display: flex !important;
+    flex: 0 0 58px !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    margin: 0 !important;
+}
+
+/* ΚΕΙΜΕΝΑ — ΑΚΡΙΒΩΣ ΔΙΠΛΑ ΣΤΟΝ ΑΡΙΘΜΟ */
+
+#gift-categories .season-heading > div:last-child {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* TABLET */
+
+@media (max-width: 800px) {
+
+    #gift-categories .season-heading {
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        gap: 15px !important;
+
+        width: 100% !important;
+        margin-left: 0 !important;
+    }
+
+    #gift-categories .season-heading .season-number {
+        flex: 0 0 48px !important;
+        width: 48px !important;
+        height: 48px !important;
+    }
+
+    #gift-categories .season-heading > div:last-child {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    #gift-categories .season-heading {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: flex-start !important;
+
+        gap: 12px !important;
+    }
+
+    #gift-categories .season-heading .season-number {
+        flex: 0 0 44px !important;
+        width: 44px !important;
+        height: 44px !important;
+
+        margin: 0 !important;
+    }
+
+    #gift-categories .season-heading > div:last-child {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+    }
+}
