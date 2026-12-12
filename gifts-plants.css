@@ -3610,46 +3610,49 @@ main {
     }
 
 }
+/* ==========================================
+   ΟΡΙΣΤΙΚΗ ΔΙΟΡΘΩΣΗ ΔΙΑΤΑΞΗΣ ΑΡΙΘΜΗΣΗΣ
+   ========================================== */
 
-/* =====================================================
-   FINAL FIX — GIFT CATEGORIES HEADING ALIGNMENT
-   DESKTOP / TABLET / MOBILE
-   ===================================================== */
-
-/* ΚΟΙΝΗ ΔΙΑΤΑΞΗ */
-
+/* Κάθε επικεφαλίδα σε μία οριζόντια γραμμή */
 #gift-categories .season-heading {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: flex-start !important;
-    justify-content: flex-start !important;
+    display: grid !important;
+    grid-template-columns: 58px minmax(0, 1fr) !important;
+    align-items: start !important;
+    justify-content: start !important;
 
     width: 100% !important;
-    max-width: none !important;
+    max-width: 100% !important;
 
     margin: 0 0 30px 0 !important;
     padding: 0 !important;
+    gap: 12px !important;
 
-    gap: 20px !important;
     box-sizing: border-box !important;
 }
 
-/* ΑΡΙΘΜΗΣΗ — ΣΤΑΘΕΡΑ ΑΡΙΣΤΕΡΑ */
-
+/* Ο αριθμός ξεκινά από το αριστερό όριο */
 #gift-categories .season-heading .season-number {
-    display: flex !important;
-    flex: 0 0 58px !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
 
+    display: flex !important;
     align-items: center !important;
     justify-content: center !important;
 
+    width: 58px !important;
+    min-width: 58px !important;
     margin: 0 !important;
+    flex: none !important;
 }
 
-/* ΚΕΙΜΕΝΑ — ΑΚΡΙΒΩΣ ΔΙΠΛΑ ΣΤΟΝ ΑΡΙΘΜΟ */
-
+/* Όλο το κείμενο τοποθετείται δίπλα στον αριθμό */
 #gift-categories .season-heading > div:last-child {
-    flex: 1 1 0 !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+
+    display: block !important;
+    width: 100% !important;
     min-width: 0 !important;
 
     margin: 0 !important;
@@ -3657,52 +3660,35 @@ main {
 }
 
 /* TABLET */
-
 @media (max-width: 800px) {
-
     #gift-categories .season-heading {
-        flex-direction: row !important;
-        align-items: flex-start !important;
-        gap: 15px !important;
-
-        width: 100% !important;
-        margin-left: 0 !important;
+        display: grid !important;
+        grid-template-columns: 48px minmax(0, 1fr) !important;
+        gap: 10px !important;
     }
 
     #gift-categories .season-heading .season-number {
-        flex: 0 0 48px !important;
         width: 48px !important;
-        height: 48px !important;
-    }
-
-    #gift-categories .season-heading > div:last-child {
-        flex: 1 1 0 !important;
-        min-width: 0 !important;
+        min-width: 48px !important;
     }
 }
 
-/* MOBILE */
-
+/* ΚΙΝΗΤΑ */
 @media (max-width: 480px) {
-
     #gift-categories .season-heading {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: flex-start !important;
-
-        gap: 12px !important;
+        display: grid !important;
+        grid-template-columns: 42px minmax(0, 1fr) !important;
+        align-items: start !important;
+        gap: 8px !important;
     }
 
     #gift-categories .season-heading .season-number {
-        flex: 0 0 44px !important;
-        width: 44px !important;
-        height: 44px !important;
-
-        margin: 0 !important;
+        width: 42px !important;
+        min-width: 42px !important;
     }
 
     #gift-categories .season-heading > div:last-child {
-        flex: 1 1 0 !important;
-        min-width: 0 !important;
+        grid-column: 2 !important;
+        grid-row: 1 !important;
     }
 }
