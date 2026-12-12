@@ -3684,3 +3684,21 @@ main {
         min-width: 0 !important;
     }
 }
+
+/* Align category heading with the gallery photos */
+
+.season-block > .season-heading {
+    width: 100% !important;
+    max-width: 1500px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+
+    padding-left: var(--page-gutter, 20px) !important;
+    padding-right: var(--page-gutter, 20px) !important;
+
+    box-sizing: border-box !important;
+}
+
+.season-block > .season-gallery-grid {
+    box-sizing: border-box;
+}
