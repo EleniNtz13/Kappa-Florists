@@ -3610,3 +3610,37 @@ main {
     }
 
 }
+
+/* =================================================
+   SEASON HEADING - MOBILE & TABLET
+   ================================================= */
+
+@media screen and (max-width: 1024px) {
+
+    .season-heading {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 16px;
+        width: 100%;
+    }
+
+    .season-number {
+        flex: 0 0 auto;
+        margin: 0;
+    }
+
+    .season-heading > div:last-child {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .season-heading > div:last-child p {
+        margin-top: 0;
+    }
+
+    .season-heading > div:last-child h3 {
+        margin-top: 8px;
+    }
+
+}
