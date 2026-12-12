@@ -2466,7 +2466,6 @@ main {
         max-width: 40px !important;
         max-height: 40px !important;
         font-size: 27px !important;
-        font-weight: 300 !important;
     }
 
     #photoLightbox .lightbox-prev {
@@ -3701,4 +3700,15 @@ main {
 
 .season-block > .season-gallery-grid {
     box-sizing: border-box;
+}
+@media (max-width: 767px) {
+    #photoLightbox .lightbox-prev svg,
+    #photoLightbox .lightbox-next svg {
+        stroke-width: 1 !important;
+    }
+
+    #photoLightbox .lightbox-prev svg *,
+    #photoLightbox .lightbox-next svg * {
+        stroke-width: 1 !important;
+    }
 }
