@@ -1,3 +1,3569 @@
+/* =====================================================
+   Κοινά στοιχεία: style.css
+   Φόντο σύμφωνα με το SERVICES.CSS
+   ===================================================== */
+
+:root {
+    --season-green: #173d2b;
+    --season-green-dark: #102f21;
+    --season-gold: #b59a63;
+    --season-gold-light: #f0dfb1;
+    --season-beige: #eee9df;
+    --season-cream: #f8f5ef;
+    --season-intro: #f3eee5;
+    --season-border: #e1d8c9;
+    --season-text: #626c64;
+    --season-white: #fff;
+}
+
+/* ==================== BASE & BACKGROUND ==================== */
+
+html,
+body,
+main {
+    min-height: 100%;
+    background-color: var(--season-cream);
+}
+
+.section,
+.seasonal-intro,
+.seasonal-selector,
+.seasonal-gallery,
+.season-block,
+.photo-note,
+.split,
+.season {
+    box-sizing: border-box;
+}
+
+.section-title,
+.section-title h2,
+.selector-heading h2,
+.season-heading h3,
+.photo-note-box h3,
+.split h2 {
+    color: var(--season-green);
+}
+
+/* ==================== HERO — PHOTO COLLAGE ==================== */
+
+.seasonal-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 620px;
+    overflow: hidden;
+    background: var(--season-green-dark);
+}
+
+.seasonal-hero::before,
+.seasonal-hero::after {
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(181,154,99,.18);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+
+.seasonal-hero::before {
+    top: -230px;
+    right: -240px;
+    width: 650px;
+    height: 650px;
+}
+
+.seasonal-hero::after {
+    bottom: -170px;
+    left: -150px;
+    width: 300px;
+    height: 300px;
+}
+
+.seasonal-hero-decoration {
+    display: none;
+}
+
+.seasonal-hero .hero-collage {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.seasonal-hero .collage-photo {
+    position: absolute;
+    overflow: hidden;
+    background: var(--season-beige);
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 20px 50px rgba(0,0,0,.28);
+    transition: transform .7s ease, box-shadow .7s ease;
+}
+
+.seasonal-hero .collage-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(.9) contrast(1.03) brightness(.9);
+    transition: transform .8s ease, filter .8s ease;
+}
+
+.seasonal-hero .collage-photo:nth-child(1) {
+    top: 14%;
+    left: 3%;
+    z-index: 2;
+    width: 31%;
+    height: 72%;
+    transform: rotate(-3deg);
+}
+
+.seasonal-hero .collage-photo:nth-child(2) {
+    top: 5%;
+    left: 35%;
+    z-index: 3;
+    width: 23%;
+    height: 38%;
+    transform: rotate(2deg);
+}
+
+.seasonal-hero .collage-photo:nth-child(3) {
+    top: 22%;
+    left: 34%;
+    z-index: 5;
+    width: 32%;
+    height: 66%;
+    border-color: rgba(181,154,99,.45);
+    box-shadow: 0 25px 65px rgba(0,0,0,.4);
+    transform: rotate(-1deg);
+}
+
+.seasonal-hero .collage-photo:nth-child(4) {
+    top: 7%;
+    right: 5%;
+    z-index: 3;
+    width: 22%;
+    height: 34%;
+    transform: rotate(3deg);
+}
+
+.seasonal-hero .collage-photo:nth-child(5) {
+    top: 38%;
+    right: 2%;
+    z-index: 4;
+    width: 27%;
+    height: 47%;
+    transform: rotate(-2deg);
+}
+
+.seasonal-hero .collage-photo:nth-child(6) {
+    bottom: 3%;
+    left: 16%;
+    z-index: 6;
+    width: 22%;
+    height: 30%;
+    transform: rotate(3deg);
+}
+
+.seasonal-hero .collage-photo:nth-child(7) {
+    bottom: 2%;
+    left: 48%;
+    z-index: 7;
+    width: 18%;
+    height: 27%;
+    transform: rotate(-3deg);
+}
+
+.seasonal-hero .collage-photo:nth-child(8) {
+    right: 20%;
+    bottom: 4%;
+    z-index: 8;
+    width: 15%;
+    height: 24%;
+    transform: rotate(4deg);
+}
+
+.seasonal-hero .collage-photo:hover {
+    z-index: 20;
+    box-shadow: 0 30px 70px rgba(0,0,0,.4);
+    transform: translateY(-8px) rotate(0deg) scale(1.02);
+}
+
+.seasonal-hero .collage-photo:hover img {
+    filter: saturate(1) contrast(1.05) brightness(.98);
+    transform: scale(1.06);
+}
+
+.seasonal-hero .hero-collage::after {
+    position: absolute;
+    z-index: 9;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(16,47,33,.78),
+        rgba(23,61,43,.48) 35%,
+        rgba(23,61,43,.48) 65%,
+        rgba(16,47,33,.78)
+    );
+    content: "";
+    pointer-events: none;
+}
+
+.seasonal-hero .hero-collage::before {
+    position: absolute;
+    z-index: 10;
+    inset: 0;
+    background: radial-gradient(
+        circle at center,
+        rgba(181,154,99,.09),
+        transparent 60%
+    );
+    content: "";
+    pointer-events: none;
+}
+
+/* ==================== HERO CONTENT ==================== */
+
+.seasonal-hero-content {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: min(900px, 90%);
+    min-height: 620px;
+    margin: 0 auto;
+    padding: 90px 20px;
+    color: var(--season-white);
+    text-align: center;
+    text-shadow: 0 2px 18px rgba(0,0,0,.28);
+}
+
+.seasonal-hero-content > p {
+    margin: 0 0 18px;
+    color: var(--season-gold-light);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .3em;
+    line-height: 1.8;
+}
+
+.seasonal-hero-content h1 {
+    margin: 0;
+    color: var(--season-white);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+}
+
+.seasonal-hero-content h1 em {
+    color: var(--season-gold-light);
+    font-weight: 400;
+}
+
+.hero-rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 28px auto;
+    color: var(--season-gold-light);
+    font: 28px "Playfair Display", Georgia, serif;
+}
+
+.hero-rule span {
+    width: 85px;
+    height: 1px;
+    background: rgba(240,223,177,.7);
+}
+
+.hero-intro {
+    width: min(650px, 100%);
+    margin: 0 auto;
+    color: rgba(255,255,255,.91);
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+/* ==================== GENERAL SECTIONS ==================== */
+
+.section {
+    width: min(1500px, 95%);
+    margin: 0 auto;
+    padding: 100px 0;
+}
+
+.section-title {
+    width: min(900px, 100%);
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.section-title > p {
+    margin: 0 0 12px;
+    color: var(--season-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .25em;
+    line-height: 1.8;
+}
+
+.section-title h2 {
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+}
+
+.title-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin: 22px auto 0;
+    color: var(--season-gold);
+    font: 27px "Playfair Display", Georgia, serif;
+    line-height: 1;
+}
+
+.title-decoration::before,
+.title-decoration::after {
+    width: 55px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--season-gold));
+    content: "";
+}
+
+.title-decoration::after {
+    background: linear-gradient(90deg, var(--season-gold), transparent);
+}
+
+/* ==================== INTRODUCTION BACKGROUND ==================== */
+
+.seasonal-intro {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    overflow: hidden;
+    padding: 90px 5% 100px;
+    border-block: 1px solid var(--season-border);
+    background: var(--season-intro);
+    color: var(--season-green);
+}
+
+.seasonal-intro::before,
+.seasonal-intro::after {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    border: 1px solid rgba(181,154,99,.22);
+    border-radius: 50%;
+    content: "";
+    transform: translate(-50%,-50%);
+    pointer-events: none;
+}
+
+.seasonal-intro::before {
+    width: 700px;
+    height: 700px;
+}
+
+.seasonal-intro::after {
+    width: 500px;
+    height: 500px;
+    border-color: rgba(181,154,99,.14);
+}
+
+.intro-text {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 35px;
+    width: min(820px,100%);
+    margin: 0 auto;
+}
+
+.intro-text p {
+    margin: 0;
+    color: var(--season-text);
+    font-size: 14px;
+    line-height: 1.95;
+    text-align: center;
+}
+
+/* ==================== CATEGORY SELECTOR ==================== */
+
+.seasonal-selector {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    overflow: hidden;
+    padding: 100px 5%;
+    border-block: 1px solid var(--season-border);
+    background: var(--season-beige);
+    color: var(--season-green);
+}
+
+.seasonal-selector::before,
+.seasonal-selector::after {
+    position: absolute;
+    z-index: -1;
+    top: 110px;
+    left: 50%;
+    border: 1px solid rgba(181,154,99,.17);
+    border-radius: 50%;
+    content: "";
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.seasonal-selector::before {
+    width: 580px;
+    height: 580px;
+}
+
+.seasonal-selector::after {
+    top: 195px;
+    width: 410px;
+    height: 410px;
+    border-color: rgba(181,154,99,.1);
+}
+
+.selector-heading {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    width: min(1180px,100%);
+    margin: 0 auto 50px;
+}
+
+.selector-heading p {
+    margin: 0 0 11px;
+    color: var(--season-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .25em;
+    line-height: 1.8;
+}
+
+.selector-heading h2 {
+    max-width: 700px;
+    margin: 0;
+    color: var(--season-green);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(34px,4vw,52px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.selector-symbol {
+    display: flex;
+    flex: 0 0 70px;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    border: 1px solid rgba(181,154,99,.33);
+    border-radius: 50%;
+    color: var(--season-gold);
+    font-size: 28px;
+}
+
+.season-cards {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    align-items: stretch;
+    gap: clamp(14px,1.8vw,22px);
+    width: min(1180px,100%);
+    margin: 0 auto;
+    background: transparent;
+}
+
+.season-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(225,216,201,.7);
+    background: var(--season-white);
+    color: inherit;
+    text-decoration: none;
+    box-shadow: 0 15px 35px rgba(25,52,36,.08);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.season-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 20px 45px rgba(25,52,36,.13);
+}
+
+.season-card-art {
+    position: relative;
+    flex: 0 0 auto;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--season-beige);
+}
+
+.season-card-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .7s ease;
+}
+
+.season-card-art-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.16));
+    pointer-events: none;
+}
+
+.season-card:hover .season-card-art img {
+    transform: scale(1.06);
+}
+
+.christmas-card .season-card-art {
+    background: linear-gradient(135deg,#e5ddd3,#f7f2e9);
+}
+
+.epitaph-card .season-card-art {
+    background: linear-gradient(135deg,#dfe5df,#f3f4ef);
+}
+
+.easter-card .season-card-art {
+    background: linear-gradient(135deg,#e9e1d7,#faf4e9);
+}
+
+.season-card-art::before,
+.season-card-art span,
+.season-card-art small {
+    display: none;
+}
+
+.season-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: clamp(18px,1.7vw,24px);
+}
+
+.season-card-content .number {
+    color: var(--season-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .15em;
+}
+
+.season-card-content h3 {
+    margin: 8px 0 12px;
+    color: var(--season-green);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(19px,1.8vw,25px);
+    font-weight: 500;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.season-card-content p {
+    margin: 0;
+    color: #727972;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.season-card-content .season-link {
+    display: block;
+    margin-top: auto;
+    padding-top: 22px;
+    color: var(--season-green);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    line-height: 1.8;
+}
+
+.season-link > span {
+    display: inline-block;
+    margin-left: 3px;
+    color: var(--season-gold);
+    transition: transform .3s ease;
+}
+
+.season-card:hover .season-link > span {
+    transform: translateX(4px);
+}
+
+.season-card:focus-visible {
+    outline: 2px solid var(--season-gold);
+    outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+
+    .season-card-content .season-link {
+        margin-top: auto;
+        padding-top: 14px;
+        font-size: 9px;
+        line-height: 1.8;
+    }
+
+}
+
+/* ==================== GALLERY SECTIONS ==================== */
+
+.seasonal-gallery {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 90px 0 70px;
+    overflow: hidden;
+    box-sizing: border-box;
+    background: var(--season-cream);
+}
+
+.seasonal-gallery > .section-title {
+    width: min(900px,90%);
+    margin: 0 auto 55px;
+    background: transparent;
+}
+
+.season-block {
+    position: relative;
+    width: 100%;
+    margin: 0 0 15px;
+    padding: 25px 0 90px;
+    scroll-margin-top: 115px;
+    background: var(--season-cream);
+}
+
+.season-block + .season-block {
+    padding-top: 80px;
+    border-top: 1px solid var(--season-border);
+}
+
+.season-heading {
+    display: grid;
+    grid-template-columns: 65px minmax(0,1fr);
+    align-items: center;
+    gap: 22px;
+    width: min(1180px,90%);
+    margin: 0 auto 30px;
+    background: transparent;
+}
+
+.season-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border: 1px solid rgba(181,154,99,.55);
+    border-radius: 50%;
+    color: var(--season-gold);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 18px;
+    background: transparent;
+}
+
+.season-heading p {
+    margin: 0 0 8px;
+    color: var(--season-gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    line-height: 1.8;
+}
+
+.season-heading h3 {
+    margin: 0;
+    color: var(--season-green);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(26px,3vw,36px);
+    font-weight: 500;
+    line-height: 1.3;
+    background: transparent;
+}
+
+.season-description {
+    width: min(1080px,90%);
+    margin: 0 auto 30px;
+    background: transparent;
+}
+
+.season-description p {
+    margin: 0;
+    color: var(--season-text);
+    font-size: 14px;
+    line-height: 1.9;
+    background: transparent;
+}
+
+/* ==================== RESPONSIVE PHOTO GRID ==================== */
+
+/*
+   Οι στήλες αυξάνονται σταδιακά:
+   2 → 3 → 4 → 5 → 6 → 7 → 8.
+*/
+
+.season-block .season-gallery-grid,
+.seasonal-gallery .season-gallery-grid,
+#gifts .season-gallery-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    align-items: stretch;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 1500px !important;
+    margin: 0 auto !important;
+    padding: 0 20px !important;
+    box-sizing: border-box !important;
+    background-color: var(--season-cream);
+}
+
+.season-block .season-photo,
+.seasonal-gallery .season-gallery-grid .season-photo,
+#gifts .season-gallery-grid .season-photo {
+    position: relative;
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1.18 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border: 1px solid var(--season-border) !important;
+    background: var(--season-cream);
+    box-sizing: border-box !important;
+}
+
+.season-block .season-photo img,
+.seasonal-gallery .season-gallery-grid .season-photo img,
+#gifts .season-gallery-grid .season-photo img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: cover !important;
+    object-position: center;
+    transition: transform .5s ease;
+}
+
+.season-block .season-photo:hover img,
+.seasonal-gallery .season-gallery-grid .season-photo:hover img,
+#gifts .season-gallery-grid .season-photo:hover img {
+    transform: scale(1.045);
+}
+
+.season-photo span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80%;
+    height: 100%;
+    margin: auto;
+    color: #7b817a;
+    font-size: 12px;
+    line-height: 1.7;
+    font-style: italic;
+    text-align: center;
+}
+
+/* 2 ΣΤΗΛΕΣ — ΜΙΚΡΟ ΠΑΡΑΘΥΡΟ */
+
+@media (max-width: 599px) {
+    .season-block .season-gallery-grid,
+    .seasonal-gallery .season-gallery-grid,
+    #gifts .season-gallery-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+        gap: 10px !important;
+        padding: 0 12px !important;
+    }
+}
+
+/* 3 ΣΤΗΛΕΣ */
+
+@media (min-width: 600px) {
+    .season-block .season-gallery-grid,
+    .seasonal-gallery .season-gallery-grid,
+    #gifts .season-gallery-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+        gap: 12px !important;
+    }
+}
+
+/* 4 ΣΤΗΛΕΣ */
+
+@media (min-width: 800px) {
+    .season-block .season-gallery-grid,
+    .seasonal-gallery .season-gallery-grid,
+    #gifts .season-gallery-grid {
+        grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+    }
+}
+
+/* 5 ΣΤΗΛΕΣ */
+
+@media (min-width: 1000px) {
+    .season-block .season-gallery-grid,
+    .seasonal-gallery .season-gallery-grid,
+    #gifts .season-gallery-grid {
+        grid-template-columns: repeat(5,minmax(0,1fr)) !important;
+    }
+}
+
+/* 6 ΣΤΗΛΕΣ */
+
+@media (min-width: 1200px) {
+    .season-block .season-gallery-grid,
+    .seasonal-gallery .season-gallery-grid,
+    #gifts .season-gallery-grid {
+        grid-template-columns: repeat(6,minmax(0,1fr)) !important;
+    }
+}
+
+/* 7 ΣΤΗΛΕΣ */
+
+@media (min-width: 1400px) {
+    .season-block .season-gallery-grid,
+    .seasonal-gallery .season-gallery-grid,
+    #gifts .season-gallery-grid {
+        grid-template-columns: repeat(7,minmax(0,1fr)) !important;
+        gap: 14px !important;
+    }
+}
+
+/* 8 ΣΤΗΛΕΣ */
+
+@media (min-width: 1600px) {
+    .season-block .season-gallery-grid,
+    .seasonal-gallery .season-gallery-grid,
+    #gifts .season-gallery-grid {
+        grid-template-columns: repeat(8,minmax(0,1fr)) !important;
+        gap: 15px !important;
+    }
+}
+
+/* ==================== PHOTO PLACEHOLDERS ==================== */
+
+.placeholder-christmas {
+    background:
+        radial-gradient(circle at 50% 35%,rgba(181,154,99,.2),transparent 25%),
+        linear-gradient(135deg,#ddd3c7,#f4eee5);
+}
+
+.placeholder-epitaph {
+    background:
+        radial-gradient(circle at 50% 35%,rgba(181,154,99,.12),transparent 25%),
+        linear-gradient(135deg,#dce2dc,#f1f2ec);
+}
+
+.placeholder-easter {
+    background:
+        radial-gradient(circle at 50% 35%,rgba(181,154,99,.18),transparent 25%),
+        linear-gradient(135deg,#e7ddd0,#faf4e9);
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    background: var(--season-cream);
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.04);
+}
+
+/* ==================== PHOTO NOTE ==================== */
+
+.photo-note {
+    width: 100%;
+    max-width: none;
+    padding: 60px 5%;
+    box-sizing: border-box;
+    background: var(--season-cream);
+}
+
+.photo-note-box {
+    display: grid;
+    grid-template-columns: 70px minmax(0,1fr);
+    align-items: start;
+    gap: 28px;
+    width: min(900px,100%);
+    margin: 0 auto;
+    padding: 42px;
+    border: 1px solid var(--season-border);
+    background: var(--season-cream);
+    box-sizing: border-box;
+}
+
+.photo-note-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    border: 1px solid rgba(181,154,99,.55);
+    border-radius: 50%;
+    color: var(--season-gold);
+    font-size: 27px;
+}
+
+.photo-note-box h3 {
+    margin: 0 0 15px;
+    color: var(--season-green);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.photo-note-box p {
+    margin: 0 0 14px;
+    color: var(--season-text);
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+.photo-note-box p:last-child {
+    margin-bottom: 0;
+}
+
+.photo-note-box .note {
+    color: #7b817a;
+    font-size: 12px;
+}
+
+/* ==================== PAGE CTA ==================== */
+
+.cta {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 430px;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        var(--season-green-dark),
+        var(--season-green) 55%,
+        #244b38
+    );
+}
+
+.cta::before,
+.cta::after {
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(181,154,99,.18);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+
+.cta::before {
+    top: -250px;
+    right: -200px;
+    width: 500px;
+    height: 500px;
+}
+
+.cta::after {
+    bottom: -150px;
+    left: -120px;
+    width: 260px;
+    height: 260px;
+    border-color: rgba(248,245,239,.08);
+}
+
+.cta-shade {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at center,
+        rgba(181,154,99,.08),
+        transparent 55%
+    );
+    pointer-events: none;
+}
+
+.cta-content {
+    position: relative;
+    z-index: 2;
+    width: min(850px,90%);
+    padding: 80px 20px;
+    color: var(--season-white);
+    text-align: center;
+}
+
+.cta-content > p {
+    margin: 0 0 14px;
+    color: #d4c18e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .28em;
+}
+
+.cta-content h2 {
+    margin: 0 0 20px;
+    color: var(--season-white);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(35px,5vw,58px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.cta-message {
+    width: min(580px,100%);
+    margin: 0 auto;
+    color: rgba(255,255,255,.88);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 30px;
+}
+
+.cta-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 180px;
+    padding: 14px 22px;
+    border: 1px solid #d4c18e;
+    color: var(--season-white);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-decoration: none;
+    transition: background .25s ease,color .25s ease,transform .25s ease;
+}
+
+.cta-actions a:first-child {
+    border-color: var(--season-gold);
+    background: var(--season-gold);
+}
+
+.cta-actions a:hover {
+    background: var(--season-white);
+    color: var(--season-green);
+    transform: translateY(-2px);
+}
+
+/* ==================== SPLIT SECTIONS ==================== */
+
+.split {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    align-items: center;
+    gap: 80px;
+    background: var(--season-cream);
+}
+
+.split h2 {
+    margin: 0 0 25px;
+    color: var(--season-green);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(35px,4vw,55px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.split > div > p:not(.kicker):not(.signature) {
+    max-width: 540px;
+    color: var(--season-text);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.visual-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    padding: 50px;
+    border: 1px solid var(--season-border);
+    background: linear-gradient(135deg,#e6e0d4,#f4f0e8);
+    color: #7a817a;
+    text-align: center;
+    box-shadow: 0 18px 45px rgba(25,52,36,.12);
+}
+
+.signature {
+    margin-top: 28px;
+    color: #28583e !important;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 22px !important;
+    font-style: italic;
+}
+
+/* ==================== TABLET ==================== */
+
+@media (max-width: 1100px) {
+    .season-cards {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .season-description {
+        width: min(1080px,90%);
+    }
+
+    .split {
+        gap: 40px;
+    }
+}
+
+/* ==================== MOBILE ==================== */
+
+@media (max-width: 800px) {
+    .seasonal-hero {
+        min-height: 650px;
+    }
+
+    .seasonal-hero-content {
+        width: 94%;
+        min-height: 650px;
+        padding: 40px 10px;
+    }
+
+    .seasonal-hero-content > p {
+        font-size: 9px;
+        letter-spacing: .2em;
+    }
+
+    .seasonal-hero-content h1 {
+        font-size: clamp(38px,11vw,58px);
+    }
+
+    .hero-rule {
+        margin: 22px auto;
+    }
+
+    .hero-rule span {
+        width: 45px;
+    }
+
+    .hero-intro {
+        width: 90%;
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .seasonal-hero .collage-photo:nth-child(1) {
+        top: 7%;
+        left: 3%;
+        width: 42%;
+        height: 32%;
+    }
+
+    .seasonal-hero .collage-photo:nth-child(2) {
+        top: 4%;
+        right: 4%;
+        left: auto;
+        width: 38%;
+        height: 25%;
+    }
+
+    .seasonal-hero .collage-photo:nth-child(3) {
+        top: 28%;
+        left: 23%;
+        width: 54%;
+        height: 39%;
+    }
+
+    .seasonal-hero .collage-photo:nth-child(4) {
+        top: 42%;
+        right: auto;
+        left: 2%;
+        width: 35%;
+        height: 25%;
+    }
+
+    .seasonal-hero .collage-photo:nth-child(5) {
+        top: 52%;
+        right: 2%;
+        width: 36%;
+        height: 27%;
+    }
+
+    .seasonal-hero .collage-photo:nth-child(6) {
+        bottom: 3%;
+        left: 8%;
+        width: 32%;
+        height: 22%;
+    }
+
+    .seasonal-hero .collage-photo:nth-child(7) {
+        bottom: 2%;
+        left: 35%;
+        width: 31%;
+        height: 20%;
+    }
+
+    .seasonal-hero .collage-photo:nth-child(8) {
+        right: 5%;
+        bottom: 5%;
+        width: 27%;
+        height: 19%;
+    }
+
+    .section {
+        width: 90%;
+        padding: 70px 0;
+    }
+
+    .section-title {
+        margin-bottom: 38px;
+    }
+
+    .section-title > p {
+        font-size: 9px;
+        letter-spacing: .18em;
+    }
+
+    .section-title h2 {
+        font-size: 34px;
+    }
+
+    .seasonal-intro {
+        padding: 65px 22px;
+    }
+
+    .seasonal-intro::before {
+        width: 420px;
+        height: 420px;
+    }
+
+    .seasonal-intro::after {
+        width: 300px;
+        height: 300px;
+    }
+
+    .intro-text {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .intro-text p {
+        font-size: 14px;
+    }
+
+    .seasonal-selector {
+        padding: 75px 4%;
+    }
+
+    .selector-heading {
+        align-items: flex-start;
+        margin-bottom: 40px;
+    }
+
+    .selector-heading h2 {
+        font-size: 34px;
+    }
+
+    .selector-symbol {
+        flex-basis: 55px;
+        width: 55px;
+        height: 55px;
+        font-size: 23px;
+    }
+
+    .season-cards {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 16px;
+    }
+
+    .season-card-content {
+        padding: 16px;
+    }
+
+    .season-card-content h3 {
+        font-size: clamp(17px,3vw,21px);
+    }
+
+    .season-card-content p {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .seasonal-gallery {
+        padding: 65px 0 40px;
+    }
+
+    .season-block {
+        padding: 10px 0 65px;
+        scroll-margin-top: 85px;
+    }
+
+    .season-block + .season-block {
+        padding-top: 60px;
+    }
+
+    .season-heading {
+        grid-template-columns: 58px minmax(0,1fr);
+        align-items: start;
+        gap: 15px;
+        width: calc(100% - 36px);
+        margin-bottom: 22px;
+    }
+
+    .season-number {
+        width: 48px;
+        height: 48px;
+        font-size: 15px;
+    }
+
+    .season-heading p {
+        font-size: 9px;
+        letter-spacing: .13em;
+    }
+
+    .season-heading h3 {
+        font-size: 27px;
+    }
+
+    .season-description {
+        width: calc(100% - 36px);
+        margin-bottom: 25px;
+    }
+
+    .season-description p {
+        font-size: 13px;
+    }
+
+    .photo-note {
+        padding: 45px 18px;
+    }
+
+    .photo-note-box {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 30px 25px;
+    }
+
+    .photo-note-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 23px;
+    }
+
+    .photo-note-box h3 {
+        font-size: 25px;
+    }
+
+    .photo-note-box p {
+        font-size: 13px;
+    }
+
+    .cta {
+        min-height: 450px;
+    }
+
+    .cta-content {
+        width: 94%;
+        padding: 70px 15px;
+    }
+
+    .cta-content > p {
+        font-size: 9px;
+        letter-spacing: .18em;
+    }
+
+    .cta-content h2 {
+        font-size: 37px;
+    }
+
+    .cta-message {
+        font-size: 14px;
+    }
+
+    .cta-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .cta-actions a {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .split {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+}
+
+/* ==================== SMALL MOBILE ==================== */
+
+@media (max-width: 480px) {
+    .seasonal-hero {
+        min-height: 600px;
+    }
+
+    .seasonal-hero-content {
+        min-height: 600px;
+        padding: 55px 15px;
+    }
+
+    .seasonal-hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-intro {
+        font-size: 11px;
+    }
+
+    .seasonal-hero .collage-photo:nth-child(3) {
+        top: 29%;
+        left: 22%;
+        width: 56%;
+        height: 38%;
+    }
+
+    .section {
+        width: 92%;
+    }
+
+    .section-title h2 {
+        font-size: 30px;
+    }
+
+    .selector-heading {
+        gap: 15px;
+    }
+
+    .selector-symbol {
+        display: none;
+    }
+
+    .season-heading {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .season-number {
+        margin-bottom: 5px;
+    }
+
+    .season-heading h3 {
+        font-size: 25px;
+    }
+
+    .photo-note-box {
+        padding: 25px 20px;
+    }
+
+    .cta-content h2 {
+        font-size: 32px;
+    }
+
+    .cta-actions a {
+        max-width: none;
+    }
+
+    .season-cards {
+        gap: 11px;
+    }
+
+    .season-card-content {
+        padding: 12px;
+    }
+
+    .season-card-content h3 {
+        font-size: 17px;
+    }
+
+    .season-card-content .season-link {
+        padding-top: 14px;
+        font-size: 9px;
+    }
+}
+
+/* ==================== HOVER & ACCESSIBILITY ==================== */
+
+@media (hover: none) {
+    .season-card:hover,
+    .seasonal-hero .collage-photo:hover,
+    .cta-actions a:hover {
+        transform: none;
+    }
+
+    .season-card:hover .season-card-art img,
+    .season-block .season-photo:hover img,
+    .seasonal-gallery .season-gallery-grid .season-photo:hover img,
+    #gifts .season-gallery-grid .season-photo:hover img,
+    .gallery-item:hover img,
+    .seasonal-hero .collage-photo:hover img {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .season-card,
+    .season-card-art img,
+    .season-link > span,
+    .season-block .season-photo img,
+    .seasonal-gallery .season-gallery-grid .season-photo img,
+    #gifts .season-gallery-grid .season-photo img,
+    .gallery-item img,
+    .cta-actions a,
+    .seasonal-hero .collage-photo,
+    .seasonal-hero .collage-photo img {
+        transition: none;
+    }
+
+    .season-card:hover,
+    .seasonal-hero .collage-photo:hover,
+    .cta-actions a:hover {
+        transform: none;
+    }
+
+    .season-card:hover .season-card-art img,
+    .season-block .season-photo:hover img,
+    .seasonal-gallery .season-gallery-grid .season-photo:hover img,
+    #gifts .season-gallery-grid .season-photo:hover img,
+    .gallery-item:hover img,
+    .seasonal-hero .collage-photo:hover img {
+        transform: none;
+    }
+}
+
+
+
+/* =====================================================
+   FINAL BACKGROUND — 3 ΔΙΑΚΡΙΤΑ ΕΠΙΠΕΔΑ
+   Ενιαία εφαρμογή χρωμάτων σύμφωνα με το SERVICES.CSS
+   ===================================================== */
+
+/* 1. ΒΑΣΙΚΟ ΦΟΝΤΟ — ΟΛΟ ΤΟ ΠΛΑΤΟΣ ΤΗΣ ΣΕΛΙΔΑΣ */
+
+html,
+body,
+main {
+    min-height: 100%;
+    background: #f8f5ef;
+}
+
+/* 2. ΕΙΣΑΓΩΓΗ — ΑΝΟΙΧΤΟ ΚΡΕΜ ΜΕ ΔΥΟ ΧΡΥΣΟΥΣ ΚΥΚΛΟΥΣ */
+
+.seasonal-intro {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-block: 1px solid #e1d8c9;
+    background: #f3eee5;
+    color: #173d2b;
+}
+
+.seasonal-intro::before,
+.seasonal-intro::after {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    border: 1px solid rgba(181, 154, 99, .22);
+    border-radius: 50%;
+    content: "";
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.seasonal-intro::before {
+    width: 600px;
+    height: 600px;
+}
+
+.seasonal-intro::after {
+    width: 400px;
+    height: 400px;
+    border-color: rgba(181, 154, 99, .14);
+}
+
+/* 3. ΚΑΤΗΓΟΡΙΕΣ — ΣΚΟΥΡΟΤΕΡΟ ΜΠΕΖ ΣΕ ΟΛΟ ΤΟ ΠΛΑΤΟΣ */
+
+.seasonal-selector {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-block: 1px solid #e1d8c9;
+    background: #eee9df !important;
+    color: #173d2b;
+}
+
+/* Το εσωτερικό των κατηγοριών δεν καλύπτει το μπεζ φόντο */
+
+.season-cards {
+    background: transparent;
+}
+
+/* Οι κάρτες των κατηγοριών παραμένουν λευκές */
+
+.season-card {
+    background: #fff;
+}
+
+/* 4. ΣΥΛΛΟΓΕΣ ΦΩΤΟΓΡΑΦΙΩΝ — ΕΝΙΑΙΟ ΚΡΕΜ ΦΟΝΤΟ */
+
+.seasonal-gallery,
+.season-block,
+.season,
+.gallery-item,
+.split,
+.photo-note {
+    background: #f8f5ef;
+}
+
+/* Το πλέγμα φωτογραφιών διατηρεί το κρεμ φόντο */
+
+.season-block .season-gallery-grid,
+.seasonal-gallery .season-gallery-grid,
+#gifts .season-gallery-grid {
+    background: #f8f5ef;
+}
+
+/* ΟΜΟΙΟΜΟΡΦΑ ΠΛΑΙΣΙΑ ΦΩΤΟΓΡΑΦΙΩΝ */
+
+.season-block .season-photo,
+.seasonal-gallery .season-gallery-grid .season-photo,
+#gifts .season-gallery-grid .season-photo {
+    background: #f8f5ef;
+    border-color: #e1d8c9;
+}
+
+/* Οι τίτλοι και οι περιγραφές δεν δημιουργούν ξεχωριστές επιφάνειες */
+
+.seasonal-gallery > .section-title,
+.seasonal-gallery .season-heading,
+.seasonal-gallery .season-description,
+.season-heading h3,
+.season-description p {
+    background: transparent;
+}
+
+/* 5. ΣΥΝΕΠΕΙΑ ΧΡΩΜΑΤΩΝ ΚΕΙΜΕΝΟΥ */
+
+.section-title h2,
+.selector-heading h2,
+.season-heading h3,
+.photo-note-box h3,
+.split h2 {
+    color: #173d2b;
+}
+
+.section-title > p,
+.selector-heading p,
+.season-heading p,
+.season-number,
+.title-decoration {
+    color: #b59a63;
+}
+
+
+/* =====================================================
+   CATEGORY SELECTOR — ΣΚΟΥΡΟΤΕΡΟ ΜΠΕΖ ΦΟΝΤΟ
+   ===================================================== */
+
+.season-cards {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 100px 5%;
+    background-color: #eee9df !important;
+    border-block: 1px solid #e1d8c9;
+}
+
+/* Οι κάρτες παραμένουν λευκές */
+
+.season-cards .season-card {
+    background-color: #fff;
+}
+
+/* =====================================================
+   ΚΑΡΤΕΣ ΚΑΤΗΓΟΡΙΩΝ — RESPONSIVE ΔΙΑΤΑΞΗ
+   Μεγάλη οθόνη: 4 κάρτες σε μία σειρά
+   Μικρότερο παράθυρο: 2 κάρτες ανά σειρά
+   ===================================================== */
+
+.season-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 24px;
+    width: 100%;
+}
+
+/* Σε μικρότερα παράθυρα: 2 κάρτες ανά σειρά */
+@media (max-width: 900px) {
+    .season-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+/* Σε πολύ μικρές οθόνες παραμένουν 2 κάρτες,
+   με μικρότερο κενό μεταξύ τους */
+@media (max-width: 480px) {
+    .season-cards {
+        gap: 12px;
+    }
+}
+
+/* =====================================================
+   ΕΠΙΚΕΦΑΛΙΔΑ ΚΑΤΗΓΟΡΙΩΝ — GIFTS & PLANTS
+   Ίδιο φόντο με την ενότητα των καρτών
+   ===================================================== */
+
+.seasonal-categories-header {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 70px 5% 1px;
+    background-color: #eee9df;
+    text-align: center;
+    box-sizing: border-box;
+}
+.season-cards {
+    margin-top: 0;
+    padding-top: 0;
+    background-color: #eee9df;
+    border-top: 0;
+}
+
+/* Μικρός τίτλος επάνω */
+.seasonal-categories-header .kicker {
+    margin: 0 0 16px;
+    color: #a09272;
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 1.8;
+}
+
+/* Κύρια επικεφαλίδα */
+.seasonal-categories-header h2 {
+    margin: 0 auto;
+    color: #173d2b;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* Χρυσή διακοσμητική γραμμή */
+.seasonal-categories-header .service-line {
+    width: 75px;
+    height: 1px;
+    margin: 24px auto;
+    background-color: #b59a63;
+}
+
+/* Περιγραφικό κείμενο */
+.seasonal-categories-header > p:last-child {
+    max-width: 760px;
+    margin: 0 auto;
+    color: #4f574d;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* Κάρτες στο ίδιο συνεχόμενο μπεζ φόντο */
+.season-cards {
+    background-color: #eee9df;
+    border-top: 0;
+}
+
+/* Προσαρμογή για κινητά και μικρά παράθυρα */
+@media (max-width: 600px) {
+    .seasonal-categories-header {
+        padding: 48px 6% 30px;
+    }
+
+    .seasonal-categories-header .kicker {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .seasonal-categories-header h2 {
+        font-size: 25px;
+    }
+
+    .seasonal-categories-header .service-line {
+        margin: 18px auto;
+    }
+
+    .seasonal-categories-header > p:last-child {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+}
+
+
+
+/* ΧΡΥΣΟ ΧΡΩΜΑ ΣΤΟ «ΚΑΙ ΚΑΘΕ ΑΝΘΡΩΠΟ» */
+
+.section-title h2 .gold-text {
+    color: #a48650;
+}
+
+/* =====================================================
+   GIFTS & PLANTS — FINAL RESPONSIVE PHOTO GALLERY
+   DESIGN BASED ON SERVICES.CSS
+   4 COLUMNS DESKTOP
+   2 COLUMNS TABLET & MOBILE
+   1 COLUMN VERY SMALL SCREENS
+   ===================================================== */
+
+/* ==================== GALLERY GRID ==================== */
+
+.season-block .season-gallery-grid,
+.seasonal-gallery .season-gallery-grid,
+#gifts .season-gallery-grid {
+
+    display: grid !important;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+
+    align-items: stretch;
+
+    gap: 12px !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    margin: 45px 0 0 !important;
+
+    padding: 0 55px !important;
+
+    box-sizing: border-box !important;
+
+    background: #f8f5ef !important;
+
+    overflow: visible !important;
+}
+
+/* ==================== PHOTO FRAME ==================== */
+
+.season-block .season-photo,
+.seasonal-gallery .season-gallery-grid .season-photo,
+#gifts .season-gallery-grid .season-photo {
+
+    position: relative;
+
+    display: block;
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    aspect-ratio: 3 / 2 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow: hidden !important;
+
+    border: 1px solid #e1d8c9 !important;
+
+    background: #eee9df !important;
+
+    box-sizing: border-box !important;
+}
+
+/* ==================== PHOTO IMAGE ==================== */
+
+.season-block .season-photo img,
+.seasonal-gallery .season-gallery-grid .season-photo img,
+#gifts .season-gallery-grid .season-photo img {
+
+    display: block !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    max-width: none !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    object-fit: cover !important;
+    object-position: center !important;
+
+    transform: scale(1);
+
+    transition: transform .45s ease;
+}
+
+/* ==================== HOVER EFFECT ==================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .season-block .season-photo:hover img,
+    .seasonal-gallery .season-gallery-grid .season-photo:hover img,
+    #gifts .season-gallery-grid .season-photo:hover img {
+
+        transform: scale(1.05);
+    }
+
+}
+
+/* ==================== TABLET ==================== */
+
+@media (max-width: 900px) {
+
+    .season-block .season-gallery-grid,
+    .seasonal-gallery .season-gallery-grid,
+    #gifts .season-gallery-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+        gap: 12px !important;
+
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+}
+
+/* ==================== MOBILE ==================== */
+
+@media (max-width: 600px) {
+
+    .season-block .season-gallery-grid,
+    .seasonal-gallery .season-gallery-grid,
+    #gifts .season-gallery-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+        gap: 10px !important;
+
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+
+}
+
+/* ==================== VERY SMALL SCREENS ==================== */
+
+@media (max-width: 360px) {
+
+    .season-block .season-gallery-grid,
+    .seasonal-gallery .season-gallery-grid,
+    #gifts .season-gallery-grid {
+
+        grid-template-columns: 1fr !important;
+
+        gap: 12px !important;
+
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+
+}
+
+/* ==================== TOUCH DEVICES ==================== */
+
+@media (hover: none) {
+
+    .season-block .season-photo img,
+    .seasonal-gallery .season-gallery-grid .season-photo img,
+    #gifts .season-gallery-grid .season-photo img {
+
+        transform: none !important;
+
+        transition: none !important;
+    }
+
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .season-block .season-photo img,
+    .seasonal-gallery .season-gallery-grid .season-photo img,
+    #gifts .season-gallery-grid .season-photo img {
+
+        transition: none !important;
+
+        transform: none !important;
+    }
+
+}
+
+/* =====================================================
+   FINAL GALLERY LAYOUT — MATCH REFERENCE SCREENSHOT
+   HERO ΚΑΙ ΚΑΤΗΓΟΡΙΕΣ ΔΕΝ ΤΡΟΠΟΠΟΙΟΥΝΤΑΙ
+   ===================================================== */
+
+.season-block .season-gallery-grid,
+.seasonal-gallery .season-gallery-grid,
+#gifts .season-gallery-grid {
+    width: 100% !important;
+    max-width: 1500px !important;
+    margin: 45px auto 0 !important;
+
+    /* Ίση απόσταση από τις δύο πλευρές */
+    padding-left: clamp(14px, 4.6vw, 30px) !important;
+    padding-right: clamp(14px, 4.6vw, 30px) !important;
+
+    box-sizing: border-box !important;
+}
+
+/* TABLET ΚΑΙ ΜΙΚΡΑ ΠΑΡΑΘΥΡΑ — 2 ΣΤΗΛΕΣ */
+@media (max-width: 900px) {
+    .season-block .season-gallery-grid,
+    .seasonal-gallery .season-gallery-grid,
+    #gifts .season-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 18px !important;
+    }
+}
+
+/* ΚΙΝΗΤΑ — 2 ΣΤΗΛΕΣ */
+@media (max-width: 600px) {
+    .season-block .season-gallery-grid,
+    .seasonal-gallery .season-gallery-grid,
+    #gifts .season-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+}
+
+/* ΠΟΛΥ ΜΙΚΡΕΣ ΟΘΟΝΕΣ — 1 ΣΤΗΛΗ, ΟΠΩΣ ΣΤΟΝ ΑΡΧΙΚΟ ΚΩΔΙΚΑ */
+@media (max-width: 360px) {
+    .season-block .season-gallery-grid,
+    .seasonal-gallery .season-gallery-grid,
+    #gifts .season-gallery-grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+}
+
+/* ΑΝΑΛΟΓΙΑ ΠΛΑΙΣΙΩΝ ΟΠΩΣ ΣΤΗ ΦΩΤΟΓΡΑΦΙΑ ΑΝΑΦΟΡΑΣ */
+.season-block .season-photo,
+.seasonal-gallery .season-gallery-grid .season-photo,
+#gifts .season-gallery-grid .season-photo {
+    aspect-ratio: 1.36 / 1 !important;
+}
+
+
+
+
+/* =========================================
+   ALL SEASONAL GALLERIES
+   IDENTICAL LEFT / RIGHT SPACING
+   ========================================= */
+
+.seasonal-gallery .season-block .season-gallery-grid {
+    padding-left: clamp(10px, 3.5vw, 52px) !important;
+    padding-right: clamp(10px, 3.5vw, 52px) !important;
+    gap: 16px !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 767px) {
+    .seasonal-gallery .season-block .season-gallery-grid {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        gap: 10px !important;
+    }
+}
+
+/* FIRST CHRISTMAS - SAME SPACING */
+
+#gifts.christmas-block .season-gallery-grid {
+    padding-left: clamp(10px, 3.5vw, 52px) !important;
+    padding-right: clamp(10px, 3.5vw, 52px) !important;
+    gap: 16px !important;
+}
+
+@media (max-width: 767px) {
+    #gifts.christmas-block .season-gallery-grid {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        gap: 10px !important;
+    }
+}
+
+/* =====================================
+   GIFTS & PLANTS LIGHTBOX
+   SAME BEHAVIOR AS CREATIONS
+===================================== */
+
+#photoLightbox #lightboxImage {
+    display: block;
+    max-width: 90vw;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    cursor: default;
+    transform: none !important;
+}
+/*
+#photoLightbox #lightboxImage.is-zoomed {
+    transform: none !important;
+    cursor: default;
+}
+
+
+/* =====================================
+   ZOOM CURSOR - GALLERY PHOTOS
+===================================== */
+
+.seasonal-gallery .season-photo img,
+.hero-collage .collage-photo img {
+    cursor: zoom-in !important;
+}
+
+/* LIGHTBOX IMAGE - NORMAL CURSOR */
+/*
+#photoLightbox #lightboxImage {
+    cursor: default !important;
+}
+
+
+/* =====================================================
+   PHOTO LIGHTBOX
+   ===================================================== */
+
+#photoLightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+    background: rgba(0, 0, 0, 0.94);
+
+    overflow: hidden;
+}
+
+#photoLightbox.active {
+    display: flex;
+}
+
+
+/* =====================================================
+   LIGHTBOX CONTENT
+   ===================================================== */
+
+#photoLightbox .lightbox-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    max-width: 90vw;
+    max-height: 90vh;
+}
+
+
+/* =====================================================
+   LIGHTBOX IMAGE - ZOOM
+   ===================================================== */
+
+#photoLightbox #lightboxImage {
+    display: block;
+
+    max-width: 90vw;
+    max-height: 85vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+    object-position: center;
+
+    cursor: zoom-in;
+
+    transform: scale(1);
+    transform-origin: center center;
+
+    transition: transform .3s ease;
+}
+
+/* ZOOM ACTIVE */
+
+#photoLightbox #lightboxImage.is-zoomed {
+    transform: scale(2);
+
+    cursor: zoom-out;
+}
+
+
+
+/* =====================================================
+   LIGHTBOX BUTTONS - COMMON STYLE
+   ===================================================== */
+
+#photoLightbox .lightbox-close,
+#photoLightbox .lightbox-prev,
+#photoLightbox .lightbox-next {
+
+    position: absolute;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 52px;
+    height: 52px;
+
+    padding: 0;
+
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+
+    background: rgba(130,130,130,.35);
+
+    color: #fff;
+
+    cursor: pointer;
+
+    z-index: 5;
+
+    transition: background .25s ease;
+}
+
+/* HOVER */
+
+#photoLightbox .lightbox-close:hover,
+#photoLightbox .lightbox-prev:hover,
+#photoLightbox .lightbox-next:hover {
+
+    background: rgba(160,160,160,.55);
+}
+
+
+/* =====================================================
+   CLOSE BUTTON
+   ===================================================== */
+
+#photoLightbox .lightbox-close {
+
+    top: 17px;
+    right: 25px;
+
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* =====================================
+   PHOTO LIGHTBOX - ΒΕΛΗ
+===================================== */
+
+#photoLightbox .lightbox-prev,
+#photoLightbox .lightbox-next {
+    position: absolute;
+    top: 50%;
+
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    max-width: 42px !important;
+    max-height: 42px !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box !important;
+    padding: 0 !important;
+
+    transform: translateY(-50%);
+
+    color: #fff !important;
+    font-size: 18px !important;
+    font-weight: 400;
+    line-height: 1 !important;
+
+    border: none !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+
+    outline: none !important;
+    box-shadow: none !important;
+
+    cursor: pointer;
+    z-index: 10;
+}
+
+#photoLightbox .lightbox-prev {
+    left: 15px;
+}
+
+#photoLightbox .lightbox-next {
+    right: 15px;
+}
+
+#photoLightbox .lightbox-prev:hover,
+#photoLightbox .lightbox-next:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+}
+
+#photoLightbox .lightbox-prev:focus,
+#photoLightbox .lightbox-next:focus,
+#photoLightbox .lightbox-prev:focus-visible,
+#photoLightbox .lightbox-next:focus-visible,
+#photoLightbox .lightbox-prev:active,
+#photoLightbox .lightbox-next:active {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+
+/* =====================================
+   ΑΠΕΝΕΡΓΟΠΟΙΗΜΕΝΑ ΒΕΛΗ
+===================================== */
+
+#photoLightbox button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+
+
+/* =====================================
+   Χ ΚΛΕΙΣΙΜΑΤΟΣ
+===================================== */
+
+/* Προϋπόθεση: το κουμπί Χ έχει class="lightbox-close" */
+
+#photoLightbox .lightbox-close {
+    position: absolute;
+    top: 12px;
+    right: 22px;
+
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+    min-height: 46px !important;
+    max-width: 46px !important;
+    max-height: 46px !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box !important;
+    padding: 0 !important;
+
+    color: #fff !important;
+    font-size: 32px !important;
+    font-weight: 400;
+    line-height: 1 !important;
+
+    border: none !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+
+    outline: none !important;
+    box-shadow: none !important;
+
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* HOVER Χ */
+
+#photoLightbox .lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* FOCUS / ACTIVE Χ */
+
+#photoLightbox .lightbox-close:focus,
+#photoLightbox .lightbox-close:focus-visible,
+#photoLightbox .lightbox-close:active {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+
+/* =====================================
+   ΑΠΕΝΕΡΓΟΠΟΙΗΜΕΝΑ ΒΕΛΗ
+===================================== */
+
+#photoLightbox button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+
+/* =====================================
+   ΚΙΝΗΤΑ
+===================================== */
+
+@media (max-width: 767px) {
+
+    /* ΒΕΛΗ */
+
+    #photoLightbox .lightbox-prev,
+    #photoLightbox .lightbox-next {
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+        max-width: 40px !important;
+        max-height: 40px !important;
+
+        font-size: 27px !important;
+    }
+
+    #photoLightbox .lightbox-prev {
+        left: 8px;
+    }
+
+    #photoLightbox .lightbox-next {
+        right: 8px;
+    }
+
+    /* Χ */
+
+    #photoLightbox .lightbox-close {
+        top: 8px;
+        right: 10px;
+
+        width: 42px !important;
+        height: 42px !important;
+        min-width: 42px !important;
+        min-height: 42px !important;
+        max-width: 42px !important;
+        max-height: 42px !important;
+
+        font-size: 30px !important;
+    }
+}
+
+
+/* =====================================================
+   PHOTO COUNTER - TOP CENTER
+   ===================================================== */
+
+#photoLightbox .lightbox-counter {
+
+    position: absolute;
+
+    top: 28px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    margin: 0;
+
+    color: #fff;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    letter-spacing: .5px;
+
+    white-space: nowrap;
+
+    z-index: 6;
+}
+
+
+/* =====================================================
+   DISABLED BUTTONS
+   ===================================================== */
+
+#photoLightbox button:disabled {
+
+    opacity: 0.35;
+    cursor: default;
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    #photoLightbox {
+        padding: 15px;
+    }
+
+    /* IMAGE */
+
+    #photoLightbox #lightboxImage {
+        max-width: 94vw;
+        max-height: 80vh;
+    }
+
+    #photoLightbox #lightboxImage.is-zoomed {
+        transform: scale(1.7);
+    }
+
+    /* BUTTONS */
+
+    #photoLightbox .lightbox-close,
+    #photoLightbox .lightbox-prev,
+    #photoLightbox .lightbox-next {
+
+        width: 44px;
+        height: 44px;
+    }
+
+    #photoLightbox .lightbox-close {
+        top: 12px;
+        right: 12px;
+
+        font-size: 22px;
+    }
+
+    #photoLightbox .lightbox-prev {
+        left: 8px;
+    }
+
+    #photoLightbox .lightbox-next {
+        right: 8px;
+    }
+
+    /* COUNTER */
+
+    #photoLightbox .lightbox-counter {
+        top: 22px;
+        font-size: 13px;
+    }
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #photoLightbox #lightboxImage,
+    #photoLightbox .lightbox-close,
+    #photoLightbox .lightbox-prev,
+    #photoLightbox .lightbox-next {
+
+        transition: none;
+    }
+}
+
+/* =====================================================
+   GIFTS HERO - PHOTO FRAME
+===================================================== */
+
+.gifts-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 760px;
+
+    overflow: hidden;
+    background: var(--season-green-dark);
+}
+
+/* DECORATIVE CIRCLES */
+
+.gifts-hero::before,
+.gifts-hero::after {
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(181,154,99,.18);
+    border-radius: 50%;
+    content: "";
+    pointer-events: none;
+}
+
+.gifts-hero::before {
+    top: -230px;
+    right: -240px;
+    width: 650px;
+    height: 650px;
+}
+
+.gifts-hero::after {
+    bottom: -170px;
+    left: -150px;
+    width: 300px;
+    height: 300px;
+}
+
+/* =====================================================
+   PHOTO GALLERY
+===================================================== */
+
+.gifts-hero-gallery {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* COMMON PHOTO STYLE */
+
+.gifts-hero .collage-photo {
+    position: absolute;
+    overflow: hidden;
+
+    background: var(--season-beige);
+    border: 1px solid rgba(181,154,99,.45);
+
+    box-shadow: 0 18px 45px rgba(0,0,0,.28);
+
+    transition: transform .6s ease;
+}
+
+.gifts-hero .collage-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+
+    object-fit: cover;
+    object-position: center;
+
+    filter: saturate(.9) contrast(1.03) brightness(.88);
+
+    transition: transform .7s ease, filter .7s ease;
+}
+
+
+/* =====================================================
+   SEVEN PHOTO POSITIONS
+===================================================== */
+
+/* TOP LEFT */
+
+.gifts-photo-1 {
+    top: 5%;
+    left: 4%;
+    z-index: 1;
+    width: 20%;
+    height: 27%;
+    transform: rotate(-3deg);
+}
+
+/* TOP CENTER */
+
+.gifts-photo-2 {
+    top: 2%;
+    left: 40%;
+    z-index: 2;
+    width: 20%;
+    height: 22%;
+    transform: rotate(2deg);
+}
+
+/* TOP RIGHT */
+
+.gifts-photo-3 {
+    top: 5%;
+    right: 4%;
+    z-index: 1;
+    width: 20%;
+    height: 27%;
+    transform: rotate(3deg);
+}
+
+/* MIDDLE LEFT */
+
+.gifts-photo-4 {
+    top: 38%;
+    left: 2%;
+    z-index: 2;
+    width: 19%;
+    height: 36%;
+    transform: rotate(-2deg);
+}
+
+/* MIDDLE RIGHT */
+
+.gifts-photo-5 {
+    top: 38%;
+    right: 2%;
+    z-index: 2;
+    width: 19%;
+    height: 36%;
+    transform: rotate(2deg);
+}
+
+/* BOTTOM LEFT */
+
+.gifts-photo-6 {
+    bottom: 3%;
+    left: 17%;
+    z-index: 2;
+    width: 20%;
+    height: 23%;
+    transform: rotate(3deg);
+}
+
+/* BOTTOM RIGHT */
+
+.gifts-photo-7 {
+    right: 17%;
+    bottom: 3%;
+    z-index: 2;
+    width: 20%;
+    height: 23%;
+    transform: rotate(-3deg);
+}
+
+
+/* =====================================================
+   CENTRAL DARK AREA
+===================================================== */
+
+.gifts-hero::after {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+
+    border: none;
+    border-radius: 0;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(16,47,33,.98) 0%,
+        rgba(16,47,33,.94) 29%,
+        rgba(16,47,33,.60) 48%,
+        rgba(16,47,33,.12) 78%
+    );
+
+    content: "";
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   CENTER CONTENT
+===================================================== */
+
+.gifts-hero .seasonal-hero-content {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: min(850px, 64%);
+    min-height: 760px;
+
+    margin: 0 auto;
+    padding: 100px 20px;
+
+    color: var(--season-white);
+    text-align: center;
+
+    text-shadow: 0 2px 18px rgba(0,0,0,.3);
+}
+
+.gifts-hero .seasonal-hero-content > p {
+    margin: 0 0 10px;
+    color: var(--season-gold-light);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .3em;
+    line-height: 1.8;
+}
+
+.gifts-hero .seasonal-hero-content h1 {
+    margin: 0;
+    color: var(--season-white);
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(40px, 5vw, 65px);
+    font-weight: 500;
+
+    line-height: 1.2;
+    letter-spacing: -.02em;
+}
+
+.gifts-hero .seasonal-hero-content h1 em {
+    color: var(--season-gold-light);
+    font-weight: 400;
+}
+
+.gifts-hero .hero-rule {
+    margin: 22px auto;
+}
+
+.gifts-hero .hero-intro {
+    width: min(620px, 100%);
+    margin: 15px auto 0;
+
+    color: rgba(255,255,255,.91);
+    font-size: 13px;
+    line-height: 1.95;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .gifts-hero {
+        min-height: 700px;
+    }
+
+    .gifts-hero .seasonal-hero-content {
+        width: 68%;
+        min-height: 700px;
+    }
+
+    .gifts-photo-1,
+    .gifts-photo-3 {
+        width: 22%;
+        height: 24%;
+    }
+
+    .gifts-photo-2 {
+        width: 19%;
+        height: 19%;
+    }
+
+    .gifts-photo-4,
+    .gifts-photo-5 {
+        width: 18%;
+        height: 32%;
+    }
+
+    .gifts-photo-6,
+    .gifts-photo-7 {
+        width: 22%;
+        height: 20%;
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .gifts-hero {
+        min-height: 760px;
+    }
+
+    .gifts-hero .seasonal-hero-content {
+        width: 94%;
+        min-height: 760px;
+        padding: 160px 10px;
+    }
+
+    .gifts-hero .seasonal-hero-content h1 {
+        font-size: clamp(34px, 8vw, 44px);
+    }
+
+    .gifts-hero .seasonal-hero-content > p {
+        font-size: 9px;
+        letter-spacing: .2em;
+    }
+
+    .gifts-hero .hero-rule {
+        margin: 18px auto;
+    }
+
+    .gifts-hero .hero-rule span {
+        width: 45px;
+    }
+
+    .gifts-hero .hero-intro {
+        width: 95%;
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    /* TOP PHOTOS */
+
+    .gifts-photo-1 {
+        top: 3%;
+        left: 3%;
+        width: 34%;
+        height: 17%;
+    }
+
+    .gifts-photo-2 {
+        top: 2%;
+        left: 42%;
+        width: 24%;
+        height: 15%;
+    }
+
+    .gifts-photo-3 {
+        top: 3%;
+        right: 3%;
+        width: 27%;
+        height: 17%;
+    }
+
+    /* SIDE PHOTOS */
+
+    .gifts-photo-4 {
+        top: 39%;
+        left: 1%;
+        width: 24%;
+        height: 22%;
+    }
+
+    .gifts-photo-5 {
+        top: 39%;
+        right: 1%;
+        width: 24%;
+        height: 22%;
+    }
+
+    /* BOTTOM PHOTOS */
+
+    .gifts-photo-6 {
+        bottom: 2%;
+        left: 5%;
+        width: 27%;
+        height: 16%;
+    }
+
+    .gifts-photo-7 {
+        right: 5%;
+        bottom: 2%;
+        width: 27%;
+        height: 16%;
+    }
+
+    .gifts-hero::after {
+        background: radial-gradient(
+            ellipse at center,
+            rgba(16,47,33,.99) 0%,
+            rgba(16,47,33,.96) 48%,
+            rgba(16,47,33,.55) 75%,
+            rgba(16,47,33,.20) 100%
+        );
+    }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+
+    .gifts-hero {
+        min-height: 700px;
+    }
+
+    .gifts-hero .seasonal-hero-content {
+        min-height: 700px;
+        padding: 145px 10px;
+    }
+
+    .gifts-hero .seasonal-hero-content h1 {
+        font-size: 33px;
+    }
+
+    .gifts-hero .hero-intro {
+        font-size: 10px;
+    }
+
+}
+
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gifts-hero .collage-photo,
+    .gifts-hero .collage-photo img {
+        transition: none;
+    }
+
+}
+
+/* =====================================================
+   ELEGANT SPLIT HERO
+===================================================== */
+
+.seasonal-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background: var(--season-green-dark);
+
+    padding: 65px 0;
+}
+
+/* BACKGROUND DECORATION */
+
+.seasonal-hero::before {
+    position: absolute;
+    content: "";
+    top: -220px;
+    left: -180px;
+
+    width: 550px;
+    height: 550px;
+
+    border: 1px solid rgba(181,154,99,.16);
+    border-radius: 50%;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+.seasonal-hero::after {
+    position: absolute;
+    content: "";
+    right: -160px;
+    bottom: -220px;
+
+    width: 500px;
+    height: 500px;
+
+    border: 1px solid rgba(181,154,99,.16);
+    border-radius: 50%;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+/* =====================================================
+   MAIN LAYOUT
+===================================================== */
+
+.seasonal-hero-inner {
+    width: min(1450px, 94%);
+    min-height: 570px;
+
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+
+    align-items: center;
+    gap: 55px;
+}
+
+
+/* =====================================================
+   HERO CONTENT
+===================================================== */
+
+.seasonal-hero-content {
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    width: 100%;
+    min-height: auto;
+
+    margin: 0;
+    padding: 35px 0;
+
+    color: var(--season-white);
+    text-align: left;
+
+    text-shadow: none;
+}
+
+.seasonal-hero-content > p {
+    margin: 0 0 15px;
+
+    color: var(--season-gold-light);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .3em;
+    line-height: 1.8;
+}
+
+.seasonal-hero-content h1 {
+    margin: 0;
+
+    color: var(--season-white);
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(42px, 4.5vw, 65px);
+
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: -.025em;
+}
+
+.seasonal-hero-content h1 em {
+    color: var(--season-gold-light);
+    font-weight: 400;
+}
+
+.hero-rule {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 14px;
+    margin: 23px 0;
+
+    color: var(--season-gold-light);
+    font: 26px "Playfair Display", Georgia, serif;
+}
+
+.hero-rule span {
+    width: 65px;
+    height: 1px;
+
+    background: rgba(240,223,177,.65);
+}
+
+.hero-intro {
+    width: min(480px, 100%);
+
+    margin: 0;
+
+    color: rgba(255,255,255,.86);
+
+    font-size: 14px;
+    line-height: 2;
+}
+
+.hero-bottom-decoration {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 35px;
+
+    color: var(--season-gold-light);
+
+    font-size: 9px;
+    letter-spacing: .22em;
+}
+
+.hero-bottom-decoration span:first-child,
+.hero-bottom-decoration span:last-child {
+    width: 30px;
+    height: 1px;
+    background: rgba(181,154,99,.6);
+}
+
+
+/* =====================================================
+   HERO PHOTOS - ZOOM EFFECT
+===================================================== */
+
+.seasonal-hero-photo {
+    cursor: zoom-in;
+    overflow: hidden;
+}
+
+.seasonal-hero-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transform: scale(1);
+    transition: transform .7s cubic-bezier(.2,.7,.3,1);
+}
+
+/* ZOOM ON HOVER */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .seasonal-hero-photo:hover img {
+        transform: scale(1.10);
+    }
+
+    .seasonal-hero-photo:hover {
+        box-shadow: 0 22px 45px rgba(0,0,0,.35);
+    }
+}
+
+/* MOBILE - NO HOVER ZOOM */
+
+@media (hover: none) {
+
+    .seasonal-hero-photo:hover img {
+        transform: none;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .seasonal-hero-photo,
+    .seasonal-hero-photo img {
+        transition: none !important;
+    }
+}
+
+/* =====================================================
+   PHOTO GALLERY
+===================================================== */
+
+.seasonal-hero-gallery {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns: 1fr .85fr 1fr;
+    grid-template-rows: 175px 190px 150px;
+
+    gap: 12px;
+
+    width: 100%;
+    height: 540px;
+}
+
+.seasonal-hero-photo {
+    position: relative;
+
+    overflow: hidden;
+
+    background: var(--season-beige);
+
+    border: 1px solid rgba(255,255,255,.18);
+
+    box-shadow: 0 15px 35px rgba(0,0,0,.22);
+
+    transition: transform .5s ease, box-shadow .5s ease;
+}
+
+.seasonal-hero-photo img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform .7s ease;
+}
+
+/* PHOTO POSITIONS */
+
+.seasonal-photo-1 {
+    grid-column: 1;
+    grid-row: 1 / 3;
+}
+
+.seasonal-photo-2 {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.seasonal-photo-3 {
+    grid-column: 3;
+    grid-row: 1 / 3;
+}
+
+.seasonal-photo-4 {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.seasonal-photo-5 {
+    grid-column: 1;
+    grid-row: 3;
+}
+
+.seasonal-photo-6 {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+.seasonal-photo-7 {
+    grid-column: 3;
+    grid-row: 3;
+}
+
+
+/* HOVER */
+
+.seasonal-hero-photo:hover {
+    z-index: 5;
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 22px 45px rgba(0,0,0,.35);
+}
+
+.seasonal-hero-photo:hover img {
+    transform: scale(1.06);
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .seasonal-hero-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .seasonal-hero-gallery {
+        grid-template-rows: 145px 165px 125px;
+        height: 455px;
+        gap: 9px;
+    }
+
+    .seasonal-hero-content h1 {
+        font-size: clamp(36px, 4.5vw, 48px);
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 767px) {
+
+    .seasonal-hero {
+        padding: 55px 0 40px;
+    }
+
+    .seasonal-hero-inner {
+        width: 92%;
+
+        display: flex;
+        flex-direction: column;
+
+        gap: 35px;
+    }
+
+    .seasonal-hero-content {
+        align-items: center;
+
+        padding: 10px 5px 0;
+
+        text-align: center;
+    }
+
+    .seasonal-hero-content > p {
+        font-size: 9px;
+        letter-spacing: .22em;
+    }
+
+    .seasonal-hero-content h1 {
+        font-size: clamp(36px, 9vw, 48px);
+        line-height: 1.2;
+    }
+
+    .hero-rule {
+        justify-content: center;
+        margin: 18px auto;
+    }
+
+    .hero-rule span {
+        width: 45px;
+    }
+
+    .hero-intro {
+        width: 95%;
+        font-size: 12px;
+        line-height: 1.85;
+    }
+
+    .hero-bottom-decoration {
+        justify-content: center;
+        margin-top: 24px;
+        font-size: 8px;
+    }
+
+    .seasonal-hero-gallery {
+        width: 100%;
+        height: 390px;
+
+        grid-template-rows: 125px 130px 115px;
+        gap: 8px;
+    }
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+
+    .seasonal-hero {
+        padding: 45px 0 30px;
+    }
+
+    .seasonal-hero-inner {
+        width: 94%;
+        gap: 28px;
+    }
+
+    .seasonal-hero-content h1 {
+        font-size: 35px;
+    }
+
+    .hero-intro {
+        font-size: 11px;
+    }
+
+    .seasonal-hero-gallery {
+        height: 320px;
+        grid-template-rows: 100px 110px 90px;
+        gap: 6px;
+    }
+}
+
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+@media (hover: none) {
+
+    .seasonal-hero-photo:hover {
+        transform: none;
+    }
+
+    .seasonal-hero-photo:hover img {
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .seasonal-hero-photo,
+    .seasonal-hero-photo img {
+        transition: none;
+    }
+}
+/* HERO LIGHTBOX ZOOM */
+
+#lightboxImage.is-zoomed {
+    transform: scale(2) !important;
+    cursor: zoom-out !important;
+    transition: transform .3s ease;
+}
+
+#lightboxImage {
+    cursor: zoom-in;
+    transform-origin: center center;
+}
+/* =====================================
+   HERO LIGHTBOX - ZOOM
+===================================== */
+
+#lightboxImage {
+    cursor: zoom-in;
+    transform-origin: center center;
+    transition: transform .3s ease;
+}
+
+#lightboxImage.is-zoomed {
+    transform: scale(2) !important;
+    cursor: zoom-out;
+}
+
+:root {
+    --page-gutter: clamp(16px, 3.5vw, 52px);
+    --content-width: 1500px;
+}
+
+.seasonal-gallery,
+.seasonal-intro,
+.seasonal-selector,
+.photo-note {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.season-block .season-gallery-grid,
+.seasonal-gallery .season-gallery-grid,
+#gifts .season-gallery-grid {
+    width: 100%;
+    max-width: var(--content-width);
+    margin: 45px auto 0;
+    padding-left: var(--page-gutter);
+    padding-right: var(--page-gutter);
+    box-sizing: border-box;
+}
 /* =========================================
    GIFTS – PLANTS – GIFT BASKETS – MEMORY
    HEADING ALIGNMENT
