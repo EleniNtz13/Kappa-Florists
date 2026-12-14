@@ -1,6 +1,6 @@
 # 🌸 Kappa Florists – Website Development Project
 
-**A responsive and visually engaging website built with HTML, CSS and JavaScript.**vvvvvvv
+**A responsive and visually engaging website built with HTML, CSS and JavaScript.**
 
 🌐 **Live Demo:** [Kappa Florists Website](https://kappa-florists-site.netlify.app/)
 
